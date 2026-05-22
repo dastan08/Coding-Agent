@@ -1,0 +1,164 @@
+{
+  "name": "ai-coding-agent",
+  "displayName": "AI Coding Agent",
+  "description": "Local AI coding assistant with autonomous capabilities",
+  "version": "1.0.0",
+  "publisher": "your-publisher-name",
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Machine Learning",
+    "Snippets"
+  ],
+  "activationEvents": [],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "aiCodingAgent.chat",
+        "title": "AI Agent: Chat",
+        "icon": "$(comment-discussion)"
+      },
+      {
+        "command": "aiCodingAgent.autonomous",
+        "title": "AI Agent: Run Autonomous Task",
+        "icon": "$(robot)"
+      },
+      {
+        "command": "aiCodingAgent.explain",
+        "title": "AI Agent: Explain Code",
+        "icon": "$(question)"
+      },
+      {
+        "command": "aiCodingAgent.refactor",
+        "title": "AI Agent: Refactor Code",
+        "icon": "$(wrench)"
+      },
+      {
+        "command": "aiCodingAgent.review",
+        "title": "AI Agent: Review Code",
+        "icon": "$(checklist)"
+      },
+      {
+        "command": "aiCodingAgent.generateDocs",
+        "title": "AI Agent: Generate Documentation",
+        "icon": "$(book)"
+      },
+      {
+        "command": "aiCodingAgent.indexRepo",
+        "title": "AI Agent: Index Repository",
+        "icon": "$(database)"
+      }
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "command": "aiCodingAgent.explain",
+          "when": "editorHasSelection",
+          "group": "aiagent@1"
+        },
+        {
+          "command": "aiCodingAgent.refactor",
+          "when": "editorHasSelection",
+          "group": "aiagent@2"
+        },
+        {
+          "command": "aiCodingAgent.review",
+          "when": "editorHasSelection",
+          "group": "aiagent@3"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "aiCodingAgent.chat"
+        },
+        {
+          "command": "aiCodingAgent.autonomous"
+        },
+        {
+          "command": "aiCodingAgent.explain",
+          "when": "editorHasSelection"
+        },
+        {
+          "command": "aiCodingAgent.refactor",
+          "when": "editorHasSelection"
+        },
+        {
+          "command": "aiCodingAgent.review",
+          "when": "editorHasSelection"
+        }
+      ]
+    },
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "aiCodingAgent",
+          "title": "AI Coding Agent",
+          "icon": "$(robot)"
+        }
+      ]
+    },
+    "views": {
+      "aiCodingAgent": [
+        {
+          "id": "aiCodingAgent.chatView",
+          "name": "Chat",
+          "icon": "$(comment-discussion)"
+        },
+        {
+          "id": "aiCodingAgent.tasksView",
+          "name": "Tasks",
+          "icon": "$(checklist)"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "AI Coding Agent",
+      "properties": {
+        "aiCodingAgent.apiUrl": {
+          "type": "string",
+          "default": "http://localhost:8000",
+          "description": "API server URL"
+        },
+        "aiCodingAgent.useRAG": {
+          "type": "boolean",
+          "default": true,
+          "description": "Use RAG for context-aware responses"
+        },
+        "aiCodingAgent.autoIndex": {
+          "type": "boolean",
+          "default": false,
+          "description": "Automatically index repository on startup"
+        },
+        "aiCodingAgent.streamResponses": {
+          "type": "boolean",
+          "default": true,
+          "description": "Stream responses in real-time"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "pretest": "npm run compile && npm run lint",
+    "lint": "eslint src --ext ts",
+    "test": "node ./out/test/runTest.js"
+  },
+  "devDependencies": {
+    "@types/eventsource": "^1.1.15",
+    "@types/node": "^20.19.41",
+    "@types/vscode": "^1.80.0",
+    "@typescript-eslint/eslint-plugin": "^6.0.0",
+    "@typescript-eslint/parser": "^6.0.0",
+    "eslint": "^8.40.0",
+    "typescript": "^5.1.0"
+  },
+  "dependencies": {
+    "axios": "^1.6.0",
+    "eventsource": "^2.0.2"
+  }
+}

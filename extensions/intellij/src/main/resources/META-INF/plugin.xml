@@ -1,0 +1,97 @@
+<idea-plugin>
+    <id>com.aicodingagent.intellij</id>
+    <name>AI Coding Agent</name>
+    <vendor email="support@aicodingagent.com" url="https://github.com/yourusername/codingAgent">AI Coding Agent</vendor>
+
+    <description><![CDATA[
+    Local AI coding assistant with autonomous capabilities.
+    
+    Features:
+    - Chat with AI about your code
+    - Autonomous task execution
+    - Code explanation and refactoring
+    - Code review and suggestions
+    - Documentation generation
+    - Repository indexing for context-aware responses
+    
+    Powered by local LLMs (Ollama) with optional Claude fallback.
+    ]]></description>
+
+    <depends>com.intellij.modules.platform</depends>
+
+    <extensions defaultExtensionNs="com.intellij">
+        <!-- Tool Window -->
+        <toolWindow id="AI Coding Agent" 
+                    secondary="true" 
+                    icon="/icons/robot.svg" 
+                    anchor="right" 
+                    factoryClass="com.aicodingagent.intellij.ui.ChatToolWindowFactory"/>
+
+        <!-- Settings -->
+        <applicationConfigurable 
+            parentId="tools" 
+            instance="com.aicodingagent.intellij.settings.SettingsConfigurable"
+            id="com.aicodingagent.intellij.settings.SettingsConfigurable"
+            displayName="AI Coding Agent"/>
+
+        <applicationService 
+            serviceImplementation="com.aicodingagent.intellij.settings.SettingsState"/>
+
+        <!-- Notification Group -->
+        <notificationGroup id="AI Coding Agent" displayType="BALLOON"/>
+    </extensions>
+
+    <actions>
+        <!-- Main Menu -->
+        <group id="AICodingAgent.Menu" text="AI Agent" description="AI Coding Agent actions">
+            <add-to-group group-id="ToolsMenu" anchor="last"/>
+            
+            <action id="AICodingAgent.Chat" 
+                    class="com.aicodingagent.intellij.actions.ChatAction" 
+                    text="Open Chat" 
+                    description="Open AI chat window"
+                    icon="/icons/chat.svg"/>
+                    
+            <action id="AICodingAgent.Autonomous" 
+                    class="com.aicodingagent.intellij.actions.AutonomousTaskAction" 
+                    text="Run Autonomous Task" 
+                    description="Execute autonomous task"
+                    icon="/icons/robot.svg"/>
+                    
+            <action id="AICodingAgent.IndexRepo" 
+                    class="com.aicodingagent.intellij.actions.IndexRepositoryAction" 
+                    text="Index Repository" 
+                    description="Index repository for RAG"
+                    icon="/icons/database.svg"/>
+        </group>
+
+        <!-- Editor Context Menu -->
+        <group id="AICodingAgent.EditorContextMenu" text="AI Agent">
+            <add-to-group group-id="EditorPopupMenu" anchor="last"/>
+            
+            <action id="AICodingAgent.Explain" 
+                    class="com.aicodingagent.intellij.actions.ExplainCodeAction" 
+                    text="Explain Code" 
+                    description="Explain selected code"
+                    icon="/icons/question.svg"/>
+                    
+            <action id="AICodingAgent.Refactor" 
+                    class="com.aicodingagent.intellij.actions.RefactorCodeAction" 
+                    text="Refactor Code" 
+                    description="Suggest refactoring"
+                    icon="/icons/wrench.svg"/>
+                    
+            <action id="AICodingAgent.Review" 
+                    class="com.aicodingagent.intellij.actions.ReviewCodeAction" 
+                    text="Review Code" 
+                    description="Review and suggest improvements"
+                    icon="/icons/checklist.svg"/>
+                    
+            <action id="AICodingAgent.GenerateDocs" 
+                    class="com.aicodingagent.intellij.actions.GenerateDocsAction" 
+                    text="Generate Documentation" 
+                    description="Generate documentation"
+                    icon="/icons/book.svg"/>
+        </group>
+    </actions>
+</idea-plugin>
